@@ -16,12 +16,13 @@ Mobile dashboard:
 
 ## Features
 
-- Equal or custom expense splits
-- Automatic balances and suggested repayments
-- Budget tracking and spending breakdowns
-- Shared trips and itinerary planning
-- CSV export
-- Desktop and mobile layouts
+- **Expense splitting:** Split the cost of an expense equally between friends, or enter everyone's individual share if some people need to pay more than others.
+- **Balances and repayments:** See how much each person owes or should get back, along with suggestions on who needs to pay whom to settle up.
+- **Budget tracking:** Keep track of how much the group has spent, how much is left in the budget, and where the money is going.
+- **Shared trips:** Invite friends to the same trip so everyone can add expenses and see updates from the group.
+- **Itinerary planning:** Organize activities by day, with times, locations and notes so everyone knows what's planned.
+- **Expense export:** Download a CSV file of the group's expenses to keep a record or review the spending in a spreadsheet.
+- **Desktop and mobile support:** Access the same dashboard from a computer or a phone without having to install a separate app.
 
 ## Tech stack
 
