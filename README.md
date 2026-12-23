@@ -50,7 +50,7 @@ npm start
 
 Once the server is running, open [http://localhost:3000](http://localhost:3000) and select **Create a trip** to enter your own details. If you'd rather look around first, click **Try a demo** underneath to explore a sample trip.
 
-If you want to try sharing, click **Share trip**, create an invite and open it in a second browser tab, then add an expense in one tab and watch it appear in the other.
+If you want to try sharing, click **Share trip**, create an invite and open it in a second browser tab, then add an expense in one tab and watch it appear in the other. Keep your invite link within your group, since anyone with the link can view and edit the trip.
 
 If you'd like to use the app with friends on separate devices, you'll need to deploy it over HTTPS so everyone can reach the same server without exposing the local development server to the internet.
 
@@ -105,10 +105,3 @@ node scripts/browser-smoke.mjs
 ```
 
 Mobile testing was done in a phone-sized browser window, not on a physical phone.
-
-## Limitations
-
-- Each trip uses one currency.
-- Anyone with the invite link can view and edit the trip; there are no separate user accounts or invite revocation.
-- Only one unshared trip is saved per browser. Keep your invite links to revisit shared trips.
-- The app tracks repayments but does not transfer money.
