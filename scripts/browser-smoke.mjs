@@ -50,7 +50,7 @@ try {
  await page.getByRole("button",{name:"Add expense",exact:true}).click();
  await page.getByLabel("Description",{exact:true}).fill("Hotel");
  await page.getByLabel("Amount (CAD)",{exact:true}).fill("480.00");
- await page.getByLabel("Category",{exact:true}).selectOption("Stay");
+ await page.locator('select[name="category"]').selectOption("Stay");
  await page.getByRole("button",{name:"Save",exact:true}).click();
  await page.getByText("$480.00",{exact:true}).first().waitFor();
  assert.equal(await page.locator(".metric.highlight strong").textContent(),"$480.00");
