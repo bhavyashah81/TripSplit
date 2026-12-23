@@ -18,6 +18,12 @@ try {
   await page.goto(base);
   await page.getByRole("heading",{name:"Where are you headed?",exact:true}).waitFor();
   assert.equal(await page.locator("#trip-shell").isVisible(),false);
+  const primary=page.getByRole("button",{name:"Create a trip",exact:true});
+  const demo=page.getByRole("button",{name:"Try a demo",exact:true});
+  assert.equal(await primary.isVisible(),true);
+  assert.equal(await demo.isVisible(),true);
+  assert.ok((await demo.boundingBox()).y>(await primary.boundingBox()).y);
+  assert.ok((await demo.boundingBox()).height<(await primary.boundingBox()).height);
   assert.equal(await page.evaluate(()=>localStorage.getItem("tripsplit-local")),null);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   return page;
@@ -76,7 +82,7 @@ try {
  // The optional demo is available only when a new visitor explicitly selects it.
  const demoDesktop=await browser.newContext({viewport:{width:1440,height:1000}});
  const demo=await firstVisit(demoDesktop);
- await demo.getByRole("button",{name:"Try a sample trip",exact:true}).click();
+ await demo.getByRole("button",{name:"Try a demo",exact:true}).click();
  await demo.getByRole("heading",{name:"Montréal weekend",exact:true}).waitFor();
  assert.equal(await demo.locator(".metric.highlight strong").textContent(),"$833.20");
  await demo.screenshot({path:"artifacts/desktop.png",fullPage:true});
@@ -87,7 +93,7 @@ try {
  assert.equal(await demoPhone.getByRole("dialog").isVisible(),true);
  assert.equal(await demoPhone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await demoPhone.getByRole("button",{name:"Cancel",exact:true}).click();
- await demoPhone.getByRole("button",{name:"Try a sample trip",exact:true}).click();
+ await demoPhone.getByRole("button",{name:"Try a demo",exact:true}).click();
  await demoPhone.getByRole("heading",{name:"Montréal weekend",exact:true}).waitFor();
  assert.equal(await demoPhone.locator(".metric.highlight strong").textContent(),"$833.20");
  await demoPhone.screenshot({path:"artifacts/mobile.png"});

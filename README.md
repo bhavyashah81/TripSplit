@@ -6,7 +6,7 @@ I wanted to build TripSplit because planning a trip with a group can quickly bec
 
 ## Screenshots
 
-First-time visitors can create their own trip, or choose to explore the optional sample.
+First-time visitors can create their own trip, with a small **Try a demo** link underneath for anyone who wants to explore the app first.
 
 ![TripSplit welcome screen](docs/screenshots/welcome.png)
 
@@ -44,7 +44,7 @@ cd TripSplit
 npm start
 ```
 
-Once the server is running, open [http://localhost:3000](http://localhost:3000) and select **Create a trip** to enter your own details. If you'd rather look around first, select **Try a sample trip** to explore a weekend in Montréal.
+Once the server is running, open [http://localhost:3000](http://localhost:3000) and select **Create a trip** to enter your own details. If you'd rather look around first, click **Try a demo** underneath to explore a sample trip.
 
 If you want to try sharing, click **Share trip**, create an invite and open it in a second browser tab, then add an expense in one tab and watch it appear in the other.
 
