@@ -2,26 +2,32 @@
 
 TripSplit is a web app that makes it easier to plan group trips and split expenses with friends, so instead of keeping track of everything in a spreadsheet or group chat, everyone can manage the itinerary, stay within budget and see who owes whom in one place.
 
-## How to use it
+## How it works
 
-1. Start by creating a trip with your destination, travel dates, group budget and the names of everyone who is going.
-2. As people pay for things like hotels, meals and transportation, add each expense and choose who paid and how the cost should be split.
-3. Once expenses have been added, check the dashboard to see how much you've spent, what's left in the budget and who needs to pay whom.
-4. You can also plan activities for each day using the itinerary, then share the trip with friends so they can add their own expenses and activities.
-5. When someone pays another traveler back, record the repayment so their balances stay up to date.
+### Example: a weekend in Montréal
 
-### Example
+Let's say Alex, Maya, Jordan and Sam are going to Montréal for a weekend with a $1,000 group budget.
 
-Four friends go to Montréal and split their expenses equally:
+1. **Create a trip:** Before leaving, Alex selects **New trip**, enters the destination and dates, adds all four friends and sets their budget.
+2. **Share the trip:** Alex uses **Share trip** to send everyone the invite link, so the group can update the same trip and use the itinerary to plan each day's activities.
+3. **Add expenses:** Throughout the weekend, each friend uses **Add expense** whenever they pay for something, enters the amount and chooses who should split the cost.
 
-| Expense | Paid by | Amount |
-| --- | --- | ---: |
-| Hotel | Alex | $480.00 |
-| Dinner | Maya | $160.00 |
-| Transportation | Jordan | $80.00 |
-| **Total** | | **$720.00** |
+   | Expense | Paid by | Amount |
+   | --- | --- | ---: |
+   | Hotel | Alex | $480.00 |
+   | Dinner | Maya | $160.00 |
+   | Transportation | Jordan | $80.00 |
+   | **Total** | | **$720.00** |
 
-Since everyone is splitting the expenses equally, each person's share comes to $180.00, which means Maya owes Alex $20.00, Jordan owes Alex $100.00 and Sam owes Alex $180.00.
+4. **Check the balance:** By the end of the weekend, everyone can open **Overview** to see that the group has spent $720.00 and has $280.00 left in the budget. Since all four friends agreed to split these expenses equally, each person's share comes to $180.00, and TripSplit works out the repayments for them:
+
+   - Maya pays Alex $20.00.
+   - Jordan pays Alex $100.00.
+   - Sam pays Alex $180.00.
+
+5. **Settle up:** After the friends send their payments outside the app, Alex selects **Record paid** for each repayment, which updates their balances until everyone is settled up.
+
+Instead of keeping receipts and trying to remember who paid for everything at the end of the trip, the group can track expenses as they happen and use TripSplit to figure out exactly what everyone owes.
 
 ## Screenshots
 
@@ -62,7 +68,7 @@ If you'd like to use the app with friends on separate devices, you'll need to de
 
 JavaScript, HTML, CSS, Node.js, SQLite and GitHub Actions.
 
-## How it works
+## Behind the scenes
 
 To work out who owes whom, TripSplit compares how much each person has paid with their share of the expenses, taking any repayments into account and handling rounding so the individual shares add up to the original total.
 
