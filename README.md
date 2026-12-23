@@ -4,6 +4,34 @@ A group trip planner and shared expense tracker. Plan a trip with friends, keep 
 
 The app combines budgets, expenses, repayments and itineraries in one responsive dashboard. A sample Montréal trip is included so you can try it right away.
 
+## How to use TripSplit
+
+1. Select **New trip**. Enter the destination, travel dates, currency, group budget and names of your friends.
+2. Select **Add expense** whenever someone pays for a hotel, meal, ride or activity. Enter the amount in dollars and choose who paid.
+3. Split the expense equally among selected travelers or enter each person's exact share.
+4. Open **Overview** to see how much the group has spent, how much budget is left and who owes whom.
+5. Use **Itinerary** to plan activities, and **Share trip** to create an invite link. On an accessible deployment, friends can open the link and update the same trip.
+6. When someone pays another traveler back, select **Record paid** to update their balance. Payments happen outside TripSplit.
+
+### Example: a weekend in Montréal
+
+Four friends take a trip together and split these three expenses equally:
+
+| Expense | Paid by | Amount |
+| --- | --- | ---: |
+| Hotel | Alex | $480.00 |
+| Dinner | Maya | $160.00 |
+| Transportation | Jordan | $80.00 |
+| **Total** | | **$720.00** |
+
+Each friend's share is $180.00. TripSplit calculates the following repayments:
+
+- Maya pays Alex $20.00.
+- Jordan pays Alex $100.00.
+- Sam pays Alex $180.00.
+
+Once all three repayments are recorded, everyone is settled up.
+
 ## Screenshots
 
 Actual screenshots from a successful [GitHub Actions browser test](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676), using the sample Montréal trip after adding a $40.01 expense.
@@ -53,11 +81,9 @@ Open [http://localhost:3000](http://localhost:3000) **after** the server starts.
 
 To test the mobile layout without a phone, open your browser’s developer tools and switch to a mobile viewport. For a separate physical device, use an HTTPS deployment (the browser needs a secure context for generating IDs). Do not expose the local development server to the internet.
 
-## How splitting works
+## How it works
 
-Suppose four travelers share a $123.45 dinner. The app assigns 3,087 cents to one traveler and 3,086 cents to each of the other three, for an exact total of 12,345 cents.
-
-All accounting uses integer cents to avoid floating-point rounding errors. Each person's balance is what they paid minus their own share, adjusted for any recorded repayments. Suggested transfers match travelers who owe money with those who should receive money.
+TripSplit calculates each person's balance based on what they paid, their share of the expenses and any recorded repayments. It handles rounding so the individual shares always add up to the original expense. Suggested repayments match travelers who owe money with those who should receive it.
 
 ```mermaid
 flowchart LR
