@@ -6,11 +6,11 @@ I wanted to build TripSplit because planning a trip with a group can quickly bec
 
 ## Screenshots
 
-Desktop dashboard:
+Sample trip dashboard on desktop:
 
 ![TripSplit desktop dashboard](docs/screenshots/desktop.png)
 
-Mobile dashboard:
+Sample trip dashboard on mobile:
 
 <img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard" width="320">
 
@@ -38,7 +38,7 @@ cd TripSplit
 npm start
 ```
 
-Once the server is running, open [http://localhost:3000](http://localhost:3000), where you'll find a sample Montréal trip to explore before creating your own.
+Once the server is running, open [http://localhost:3000](http://localhost:3000) and select **Create a trip** to enter your own details. If you'd rather look around first, select **Try a sample trip** to explore a weekend in Montréal.
 
 If you want to try sharing, click **Share trip**, create an invite and open it in a second browser tab, then add an expense in one tab and watch it appear in the other.
 
@@ -50,7 +50,7 @@ If you'd like to use the app with friends on separate devices, you'll need to de
 
 Let's say Alex, Maya, Jordan and Sam are going to Montréal for a weekend with a $1,000 group budget.
 
-1. **Create a trip:** Before leaving, Alex selects **New trip**, enters the destination and dates, adds all four friends and sets their budget.
+1. **Create a trip:** Before leaving, Alex selects **Create a trip**, enters the destination and dates, adds all four friends and sets their budget.
 2. **Share the trip:** Alex uses **Share trip** to send everyone the invite link, so the group can update the same trip and use the itinerary to plan each day's activities.
 3. **Add expenses:** Throughout the weekend, each friend uses **Add expense** whenever they pay for something, enters the amount and chooses who should split the cost.
 
@@ -84,7 +84,7 @@ npm test
 npm run check
 ```
 
-All 12 automated tests passed, including checks for expense calculations, saving data, sharing trips and handling simultaneous edits. In addition, the desktop and mobile browser tests passed in [GitHub Actions](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676), which is where the screenshots above were captured.
+Run the automated tests to check new trip creation, as well as expense calculations, saving data, sharing trips and handling simultaneous edits. The browser tests cover the welcome screen, creating an empty trip, reopening it, sharing it, syncing changes and choosing the optional sample trip. The dashboard screenshots above were captured during a successful [GitHub Actions run](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676).
 
 To run the browser tests yourself:
 

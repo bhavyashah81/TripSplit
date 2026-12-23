@@ -43,3 +43,13 @@ test("validation removes extra fields and handles literal markup safely as data"
   const t=sampleTrip();t.title="<img src=x onerror=alert(1)>";t.injected="ignored";
   const v=validateTrip(t);assert.equal(v.title,t.title);assert.equal(v.injected,undefined);
 });
+
+test("new trips contain only user-provided travelers and no demo activity",()=>{
+  const t=newTrip("Toronto weekend","Toronto","CAD","2027-07-01","2027-07-03",100000,["Alex","Maya","Jordan","Sam"]);
+  assert.equal(t.title,"Toronto weekend");
+  assert.deepEqual(t.members.map(m=>m.name),["Alex","Maya","Jordan","Sam"]);
+  assert.equal(new Set(t.members.map(m=>m.id)).size,4);
+  assert.deepEqual([t.expenses,t.settlements,t.itinerary],[[],[],[]]);
+  assert.equal(totals(t).remaining,100000);
+  assert.equal(totals(t).spent,0);
+});

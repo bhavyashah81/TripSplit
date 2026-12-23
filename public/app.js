@@ -5,12 +5,12 @@ const uid=()=>crypto.randomUUID();
 const today=()=>new Date().toISOString().slice(0,10);
 const shortDate=d=>new Intl.DateTimeFormat("en-CA",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T00:00:00Z"));
 const categoryIcons={Food:"♨",Stay:"⌂",Transport:"↗",Activities:"✧",Shopping:"▣",Other:"•••"};
-let trip=sampleTrip(),key=null,version=0,tab="overview",filter="All",modalAction=null,saving=false,refreshing=false;
+let trip=null,key=null,version=0,tab="overview",filter="All",modalAction=null,saving=false,refreshing=false;
 const fmt=c=>money(c,trip.currency);
 const name=id=>trip.members.find(m=>m.id===id)?.name??"Unknown";
 const loadLocal=()=>{try{const data=JSON.parse(localStorage.getItem("tripsplit-local"));if(data)trip=validateTrip(data)}catch{}};
 const storeLocal=()=>{try{localStorage.setItem("tripsplit-local",JSON.stringify(trip))}catch{}};
-function announce(text,error=false){$("toast").innerHTML=text?'<div class="notice '+(error?'error':'')+'">'+esc(text)+'</div>':"";}
+function announce(text,error=false){$(trip?"toast":"welcome-toast").innerHTML=text?'<div class="notice '+(error?'error':'')+'">'+esc(text)+'</div>':"";}
 const initials=s=>s.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("");
 const avatar=id=>'<span class="avatar av'+(Math.max(0,trip.members.findIndex(m=>m.id===id))%4)+'">'+esc(initials(name(id)))+'</span>';
 const action=(label,cmd,id="",cls="ghost")=>'<button type="button" class="button '+cls+'" data-action="'+cmd+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
@@ -65,6 +65,9 @@ function itinerary(){
 }
 function travelers(){const b=balances(trip);return panel("Travelers",'<div class="traveler-grid">'+trip.members.map(m=>'<article class="traveler-card"><div class="top">'+avatar(m.id)+'<strong>'+esc(m.name)+'</strong></div><span class="label-small">'+(b[m.id]>0?"Gets back":b[m.id]<0?"Owes":"Settled")+'</span><div class="amount '+(b[m.id]>0?"positive":b[m.id]<0?"negative":"zero")+'">'+fmt(Math.abs(b[m.id]))+'</div><div class="row-actions">'+textBtn("Rename","edit-member",m.id)+textBtn("Remove","delete-member",m.id,true)+'</div></article>').join("")+'</div>',action("Add traveler","member"),"Everyone included in this trip.")+'<div class="section-gap">'+panel("Settle up",payments())+'</div>'}
 function render(){
+ const hasTrip=Boolean(trip);
+ $("welcome").hidden=hasTrip;$("trip-shell").hidden=!hasTrip;$("trip-actions").hidden=!hasTrip;
+ if(!hasTrip)return;
  $("side-title").textContent=trip.title;$("side-destination").textContent=trip.destination;$("trip-title").textContent=trip.title;
  $("trip-meta").textContent=(key?"SHARED TRIP":"GROUP TRIP")+" · "+trip.currency;
  $("trip-dates").textContent=trip.destination+" · "+shortDate(trip.start)+" – "+shortDate(trip.end);
@@ -77,10 +80,10 @@ function tripFields(t,brandNew=false){
  return field("Trip name","title",t.title||"","text",'maxlength="100"')+field("Destination","destination",t.destination||"","text",'maxlength="100"')+
  '<div class="form-grid">'+field("Start date","start",t.start||today(),"date")+field("End date","end",t.end||today(),"date")+'</div><div class="form-grid">'+select("Currency","currency",currencies.map(c=>[c,c]),t.currency||"CAD")+
  field("Group budget (optional)","budget",t.budget?(t.budget/100).toFixed(2):"0","number",'min="0" max="1000000" step="0.01" inputmode="decimal"')+'</div>'+
- (brandNew?'<label>Travelers (comma-separated)<input name="names" value="Me" required maxlength="500"></label>':"");
+ (brandNew?'<label>Travelers (comma-separated)<input name="names" placeholder="Alex, Maya, Jordan" required maxlength="500"></label>':"");
 }
 function parseBudget(x){return Number(x)===0?0:toCents(x)}
-function openNew(){modal("Create a trip",tripFields({currency:"CAD"},true)+'<p class="help">A new local trip replaces the previous local draft. Shared trips remain accessible through their invite links.</p>',async f=>{
+function openNew(){modal("Create a trip",tripFields({currency:"CAD"},true)+(trip?'<p class="help">A new local trip replaces the previous local draft. Shared trips remain accessible through their invite links.</p>':""),async f=>{
  const d=fdata(f);const names=d.names.split(",").map(x=>x.trim()).filter(Boolean);
  trip=newTrip(d.title,d.destination,d.currency,d.start,d.end,parseBudget(d.budget),names);
  key=null;version=0;history.replaceState(null,"",location.pathname);storeLocal();changeTab("overview");announce("Trip created. Share it when you're ready.");
@@ -115,6 +118,10 @@ async function share(){
  }
 }
 function csv(){const quote=v=>{let s=String(v??"");if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};const rows=[["Description","Category","Date","Paid by","Amount","Currency"],...trip.expenses.map(e=>[e.title,e.category,e.date,name(e.payer),(e.amount/100).toFixed(2),trip.currency])];const blob=new Blob([rows.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tripsplit-expenses.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function openSample(){
+ if(trip&&!confirm("Open the sample trip? Your local draft will be replaced. Shared trips remain accessible through their invite links."))return;
+ key=null;version=0;trip=sampleTrip();history.replaceState(null,"",location.pathname);storeLocal();changeTab("overview");announce("");
+}
 async function handle(cmd,id){
  if(cmd==="expense"||cmd==="edit-expense")openExpense(id);
  else if(cmd==="activity"||cmd==="edit-activity")openActivity(id);
@@ -124,7 +131,7 @@ async function handle(cmd,id){
  else if(cmd==="go-expenses")changeTab("expenses");
  else if(cmd==="filter"){filter=id;render();}
  else if(cmd==="export")csv();
- else if(cmd==="reset"){if(confirm("Open the sample trip? Unsaved local trip data will be replaced. Shared trips remain accessible through their invite links.")){key=null;version=0;trip=sampleTrip();history.replaceState(null,"",location.pathname);storeLocal();changeTab("overview");}}
+ else if(cmd==="reset")openSample();
  else if(cmd.startsWith("delete-")){
   const kind=cmd.slice(7),fieldName={expense:"expenses",activity:"itinerary",member:"members",settlement:"settlements"}[kind];
   if(kind==="member"&&(trip.members.length===1||trip.expenses.some(e=>e.payer===id||e.shares.some(s=>s.member===id))||trip.settlements.some(p=>p.from===id||p.to===id))){announce("Remove this traveler's expenses and repayments before removing them.",true);return}
@@ -133,7 +140,7 @@ async function handle(cmd,id){
 }
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)changeTab(b.dataset.tab)});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-action]");if(!b)return;try{await handle(b.dataset.action,b.dataset.id||"")}catch(err){announce(err.message,true)}});
-$("new-trip").addEventListener("click",openNew);$("share").addEventListener("click",share);
+$("new-trip").addEventListener("click",openNew);$("welcome-create").addEventListener("click",openNew);$("welcome-sample").addEventListener("click",openSample);$("share").addEventListener("click",share);
 $("close-modal").addEventListener("click",closeModal);$("cancel-modal").addEventListener("click",closeModal);
 $("modal").addEventListener("cancel",e=>{if(saving)e.preventDefault()});
 $("modal-form").addEventListener("submit",async e=>{e.preventDefault();if(saving||!modalAction)return;saving=true;$("save-modal").disabled=true;$("modal-error").textContent="";try{await modalAction(e.currentTarget);$("modal").close();modalAction=null}catch(err){$("modal-error").textContent=err.message}finally{saving=false;$("save-modal").disabled=false}});
