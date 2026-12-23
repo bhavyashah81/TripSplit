@@ -1,21 +1,19 @@
 # TripSplit
 
-A group trip planner and shared expense tracker. Plan a trip with friends, keep track of who paid for what, and figure out how much everyone owes without doing the math manually.
+TripSplit is a web app for planning trips with friends and splitting expenses. Keep track of your budget, see who paid for what, and find out who owes whom without doing the math yourself.
 
-The app combines budgets, expenses, repayments and itineraries in one responsive dashboard. A sample Montréal trip is included so you can try it right away.
+## How to use it
 
-## How to use TripSplit
+1. Create a trip with your destination, dates, budget and travelers.
+2. Add expenses for things like hotels, food and transportation. Choose who paid and how to split the cost.
+3. Check the dashboard to see how much you've spent, how much is left in your budget and who needs to pay whom.
+4. Use the itinerary to plan activities for each day.
+5. Share your trip with friends using an invite link so everyone can add expenses and activities.
+6. When someone pays you back, mark the repayment as paid.
 
-1. Select **New trip**. Enter the destination, travel dates, currency, group budget and names of your friends.
-2. Select **Add expense** whenever someone pays for a hotel, meal, ride or activity. Enter the amount in dollars and choose who paid.
-3. Split the expense equally among selected travelers or enter each person's exact share.
-4. Open **Overview** to see how much the group has spent, how much budget is left and who owes whom.
-5. Use **Itinerary** to plan activities, and **Share trip** to create an invite link. On an accessible deployment, friends can open the link and update the same trip.
-6. When someone pays another traveler back, select **Record paid** to update their balance. Payments happen outside TripSplit.
+### Example
 
-### Example: a weekend in Montréal
-
-Four friends take a trip together and split these three expenses equally:
+Four friends go to Montréal and split their expenses equally:
 
 | Expense | Paid by | Amount |
 | --- | --- | ---: |
@@ -24,46 +22,21 @@ Four friends take a trip together and split these three expenses equally:
 | Transportation | Jordan | $80.00 |
 | **Total** | | **$720.00** |
 
-Each friend's share is $180.00. TripSplit calculates the following repayments:
-
-- Maya pays Alex $20.00.
-- Jordan pays Alex $100.00.
-- Sam pays Alex $180.00.
-
-Once all three repayments are recorded, everyone is settled up.
+Everyone's share is $180.00. TripSplit works out that Maya owes Alex $20.00, Jordan owes Alex $100.00, and Sam owes Alex $180.00.
 
 ## Screenshots
 
-Actual screenshots from a successful [GitHub Actions browser test](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676), using the sample Montréal trip after adding a $40.01 expense.
-
-**Desktop — budget, balances and suggested repayments**
+Desktop dashboard:
 
 ![TripSplit desktop dashboard](docs/screenshots/desktop.png)
 
-**Mobile — the same shared trip in a 390px-wide browser**
+Mobile dashboard:
 
-<img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard with expenses and suggested repayments" width="320">
-
-## Features
-
-- Create trips with dates, a group budget and travelers.
-- Add, edit and remove expenses. Split the cost equally or enter exact shares.
-- Automatically calculate each person's balance and suggest repayments.
-- Record repayments that have already happened.
-- Plan daily activities with times, locations and notes.
-- Share a trip through an invite link and see changes from other travelers.
-- Export expenses as a CSV file.
-- Use the dashboard on desktop and mobile browsers.
-
-## Tech stack
-
-JavaScript · Node.js · SQLite · HTML · CSS · GitHub Actions
-
-The hosted preview uses the same application logic with Cloudflare D1 storage.
+<img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard" width="320">
 
 ## Run locally
 
-Requires Node.js 22.13 or newer. The app has no third-party runtime dependencies.
+You'll need Node.js 22.13 or newer.
 
 ```bash
 git clone https://github.com/bhavyashah81/TripSplit.git
@@ -71,28 +44,30 @@ cd TripSplit
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) **after** the server starts. Keep the terminal running.
+Open [http://localhost:3000](http://localhost:3000) once the server is running. There's a sample Montréal trip ready to try, or you can create your own.
 
-1. Try the preloaded Montréal weekend, or select **New trip**.
-2. Add an expense and choose who paid, then select who should split the cost.
-3. See the updated balances and suggested repayments under Overview.
-4. Open Itinerary to add activities.
-5. Select **Share trip**, create an invite and open the link in a second tab. The shared trip is stored on the server rather than just in browser storage.
+To test sharing, click **Share trip**, create an invite and open it in a second browser tab. Try adding an expense in one tab and watch it appear in the other.
 
-To test the mobile layout without a phone, open your browser’s developer tools and switch to a mobile viewport. For a separate physical device, use an HTTPS deployment (the browser needs a secure context for generating IDs). Do not expose the local development server to the internet.
+To use the app on separate devices, deploy it over HTTPS so everyone can reach the same server. Keep the local development server private.
+
+## Features
+
+- Equal or custom expense splits
+- Automatic balances and suggested repayments
+- Budget tracking and spending breakdowns
+- Shared trips and itinerary planning
+- CSV export
+- Desktop and mobile layouts
+
+## Tech stack
+
+JavaScript, HTML, CSS, Node.js, SQLite and GitHub Actions.
 
 ## How it works
 
-TripSplit calculates each person's balance based on what they paid, their share of the expenses and any recorded repayments. It handles rounding so the individual shares always add up to the original expense. Suggested repayments match travelers who owe money with those who should receive it.
+TripSplit subtracts each person's share of the expenses from what they've paid, then accounts for any repayments. It handles rounding so the splits always add up to the original total.
 
-```mermaid
-flowchart LR
-    A[Browser: trip dashboard] -->|Create / retrieve / update| B[Node.js API]
-    C[Another traveler] -->|Private invite link| B
-    B --> D[(SQLite)]
-```
-
-An unguessable invite token grants access to a shared trip. The API checks a trip's version before updating it so simultaneous edits do not silently overwrite one another. Browser clients check for changes every four seconds. Local drafts stay in the current browser until shared.
+Trips are saved in your browser until you share them. Shared trips are saved in SQLite. Any friend with the invite link can edit the trip, and updates appear every few seconds. If two changes conflict, the app asks you to try again instead of overwriting someone else's changes.
 
 ## Testing
 
@@ -101,9 +76,9 @@ npm test
 npm run check
 ```
 
-The 12 automated tests cover exact splits, balances, repayment suggestions, invalid inputs, HTTP request handling, persistence, and simultaneous updates. An actual browser preview was also used to create a shared trip, add expenses from two tabs and verify that updates appeared in the first tab. A phone-sized viewport was checked for horizontal overflow, tab navigation and itinerary entry.
+All 12 automated tests passed, covering expense calculations, saving data, sharing and concurrent edits. The [GitHub Actions run](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676) also passed the desktop and mobile browser tests. The screenshots above came from that run.
 
-Optional repeatable browser test using Playwright:
+To run the browser tests yourself:
 
 ```bash
 npm install --no-save --package-lock=false playwright
@@ -111,16 +86,11 @@ npx playwright install chromium
 node scripts/browser-smoke.mjs
 ```
 
-The browser script runs against the same Node.js server with an isolated SQLite database. It creates desktop and phone-sized Chromium sessions, adds an expense, opens a shared invite in a fresh browser context, adds an itinerary item from mobile, and verifies the desktop receives the update. It also checks for horizontal overflow and JavaScript errors. Screenshots are saved under `artifacts/`.
+Mobile testing was done in a phone-sized browser window, not on a physical phone.
 
-**Verified results:** all 12 automated tests, syntax checks and the Playwright browser test passed in [GitHub Actions](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676). Mobile testing used a simulated 390 × 844 viewport, not a physical phone. These checks cover the main workflows; they do not guarantee the absence of bugs.
+## Limitations
 
-## Deployment and limitations
-
-The local Node server uses SQLite and persists shared trips in `data/trips.sqlite`. The optional D1 schema and adapter are in `deploy/`. The frontend is plain browser JavaScript, so it can also be served by a compatible HTTP backend.
-
-- One supported currency per trip; there is no live currency conversion.
-- Invite links allow anyone holding the link to view and edit that trip. There are no individual accounts, role permissions or invite revocation yet.
-- Creating a new local draft replaces the old local draft; keep shared invite links to revisit shared trips.
-- Repayments are records only. The app does not process payments or access bank accounts.
-- Intended as a portfolio project and small-group trip utility, not a regulated payment service.
+- Each trip uses one currency.
+- Anyone with the invite link can view and edit the trip; there are no separate user accounts or invite revocation.
+- Only one unshared trip is saved per browser. Keep your invite links to revisit shared trips.
+- The app tracks repayments but does not transfer money.
