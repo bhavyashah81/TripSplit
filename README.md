@@ -1,15 +1,14 @@
 # TripSplit
 
-TripSplit is a web app for planning trips with friends and splitting expenses. Keep track of your budget, see who paid for what, and find out who owes whom without doing the math yourself.
+TripSplit is a web app that makes it easier to plan group trips and split expenses with friends, so instead of keeping track of everything in a spreadsheet or group chat, everyone can manage the itinerary, stay within budget and see who owes whom in one place.
 
 ## How to use it
 
-1. Create a trip with your destination, dates, budget and travelers.
-2. Add expenses for things like hotels, food and transportation. Choose who paid and how to split the cost.
-3. Check the dashboard to see how much you've spent, how much is left in your budget and who needs to pay whom.
-4. Use the itinerary to plan activities for each day.
-5. Share your trip with friends using an invite link so everyone can add expenses and activities.
-6. When someone pays you back, mark the repayment as paid.
+1. Start by creating a trip with your destination, travel dates, group budget and the names of everyone who is going.
+2. As people pay for things like hotels, meals and transportation, add each expense and choose who paid and how the cost should be split.
+3. Once expenses have been added, check the dashboard to see how much you've spent, what's left in the budget and who needs to pay whom.
+4. You can also plan activities for each day using the itinerary, then share the trip with friends so they can add their own expenses and activities.
+5. When someone pays another traveler back, record the repayment so their balances stay up to date.
 
 ### Example
 
@@ -22,7 +21,7 @@ Four friends go to Montréal and split their expenses equally:
 | Transportation | Jordan | $80.00 |
 | **Total** | | **$720.00** |
 
-Everyone's share is $180.00. TripSplit works out that Maya owes Alex $20.00, Jordan owes Alex $100.00, and Sam owes Alex $180.00.
+Since everyone is splitting the expenses equally, each person's share comes to $180.00, which means Maya owes Alex $20.00, Jordan owes Alex $100.00 and Sam owes Alex $180.00.
 
 ## Screenshots
 
@@ -44,11 +43,11 @@ cd TripSplit
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) once the server is running. There's a sample Montréal trip ready to try, or you can create your own.
+Once the server is running, open [http://localhost:3000](http://localhost:3000), where you'll find a sample Montréal trip to explore before creating your own.
 
-To test sharing, click **Share trip**, create an invite and open it in a second browser tab. Try adding an expense in one tab and watch it appear in the other.
+If you want to try sharing, click **Share trip**, create an invite and open it in a second browser tab, then add an expense in one tab and watch it appear in the other.
 
-To use the app on separate devices, deploy it over HTTPS so everyone can reach the same server. Keep the local development server private.
+If you'd like to use the app with friends on separate devices, you'll need to deploy it over HTTPS so everyone can reach the same server without exposing the local development server to the internet.
 
 ## Features
 
@@ -65,9 +64,9 @@ JavaScript, HTML, CSS, Node.js, SQLite and GitHub Actions.
 
 ## How it works
 
-TripSplit subtracts each person's share of the expenses from what they've paid, then accounts for any repayments. It handles rounding so the splits always add up to the original total.
+To work out who owes whom, TripSplit compares how much each person has paid with their share of the expenses, taking any repayments into account and handling rounding so the individual shares add up to the original total.
 
-Trips are saved in your browser until you share them. Shared trips are saved in SQLite. Any friend with the invite link can edit the trip, and updates appear every few seconds. If two changes conflict, the app asks you to try again instead of overwriting someone else's changes.
+The app saves a trip in your browser until you decide to share it, at which point it saves a copy in a SQLite database so everyone with the invite link can view and update the same trip. Since friends can make changes at the same time, the app checks for updates every few seconds and asks you to retry if your edit would overwrite someone else's changes. SQLite keeps the shared trip data available even after the local server is restarted, without requiring a separate database server.
 
 ## Testing
 
@@ -76,7 +75,7 @@ npm test
 npm run check
 ```
 
-All 12 automated tests passed, covering expense calculations, saving data, sharing and concurrent edits. The [GitHub Actions run](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676) also passed the desktop and mobile browser tests. The screenshots above came from that run.
+All 12 automated tests passed, including checks for expense calculations, saving data, sharing trips and handling simultaneous edits. In addition, the desktop and mobile browser tests passed in [GitHub Actions](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676), which is where the screenshots above were captured.
 
 To run the browser tests yourself:
 
