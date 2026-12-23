@@ -1,6 +1,10 @@
 # TripSplit
 
+## Overview
+
 TripSplit is a web app for friends and families traveling together, allowing them to plan their itinerary, keep track of their trip budget and automatically split shared expenses based on who paid and who was included.
+
+## Why I built TripSplit
 
 I wanted to build TripSplit because planning a trip with a group can quickly become confusing when different people are booking hotels, paying for meals and covering transportation. Rather than going through receipts, spreadsheets and group chats at the end of the trip to figure out who owes what, everyone can add expenses as they happen and see exactly how much they need to pay or get back. TripSplit also brings the itinerary and budget into the same app, so the group can stay organized before and during the trip.
 
