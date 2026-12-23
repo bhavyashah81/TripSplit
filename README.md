@@ -6,13 +6,19 @@ I wanted to build TripSplit because planning a trip with a group can quickly bec
 
 ## Screenshots
 
+First-time visitors can create their own trip, or choose to explore the optional sample.
+
+![TripSplit welcome screen](docs/screenshots/welcome.png)
+
+[View the trip creation form](docs/screenshots/create-trip.png)
+
 Sample trip dashboard on desktop:
 
 ![TripSplit desktop dashboard](docs/screenshots/desktop.png)
 
-Sample trip dashboard on mobile:
+Welcome screen and sample dashboard on mobile:
 
-<img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard" width="320">
+<img src="docs/screenshots/mobile-welcome.png" alt="TripSplit mobile welcome screen" width="290"> <img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard" width="290">
 
 ## Features
 
@@ -84,7 +90,7 @@ npm test
 npm run check
 ```
 
-Run the automated tests to check new trip creation, as well as expense calculations, saving data, sharing trips and handling simultaneous edits. The browser tests cover the welcome screen, creating an empty trip, reopening it, sharing it, syncing changes and choosing the optional sample trip. The dashboard screenshots above were captured during a successful [GitHub Actions run](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676).
+All 13 automated tests passed, including checks for new trip creation, expense calculations, saving data, sharing trips and handling simultaneous edits. The desktop and mobile browser tests also passed, covering the welcome screen, creating a trip from scratch, reopening it, sharing it, syncing changes and choosing the optional sample trip. The screenshots above were captured during that successful [GitHub Actions run](https://github.com/bhavyashah81/TripSplit/actions/runs/51447716256).
 
 To run the browser tests yourself:
 
