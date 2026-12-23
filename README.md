@@ -38,7 +38,7 @@ Welcome screen and sample dashboard on mobile:
 
 JavaScript, HTML, CSS, Node.js, SQLite and GitHub Actions.
 
-## Run locally
+## How to run it
 
 You'll need Node.js 22.13 or newer.
 
