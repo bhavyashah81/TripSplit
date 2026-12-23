@@ -4,6 +4,18 @@ A group trip planner and shared expense tracker. Plan a trip with friends, keep 
 
 The app combines budgets, expenses, repayments and itineraries in one responsive dashboard. A sample Montréal trip is included so you can try it right away.
 
+## Screenshots
+
+Actual screenshots from a successful [GitHub Actions browser test](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676), using the sample Montréal trip after adding a $40.01 expense.
+
+**Desktop — budget, balances and suggested repayments**
+
+![TripSplit desktop dashboard](docs/screenshots/desktop.png)
+
+**Mobile — the same shared trip in a 390px-wide browser**
+
+<img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard with expenses and suggested repayments" width="320">
+
 ## Features
 
 - Create trips with dates, a group budget and travelers.
@@ -39,7 +51,7 @@ Open [http://localhost:3000](http://localhost:3000) **after** the server starts.
 4. Open Itinerary to add activities.
 5. Select **Share trip**, create an invite and open the link in a second tab. The shared trip is stored on the server rather than just in browser storage.
 
-To test across actual devices on your trusted local network, run the server listening on a private network interface (or use the hosted app). Do not expose the local development server to the internet.
+To test the mobile layout without a phone, open your browser’s developer tools and switch to a mobile viewport. For a separate physical device, use an HTTPS deployment (the browser needs a secure context for generating IDs). Do not expose the local development server to the internet.
 
 ## How splitting works
 
@@ -73,7 +85,9 @@ npx playwright install chromium
 node scripts/browser-smoke.mjs
 ```
 
-The browser script creates isolated desktop and mobile sessions and saves screenshots under `artifacts/`. It is configured in GitHub Actions. The development environment blocked the Playwright browser download, so the automated browser script was not run there; the separate interactive desktop and phone-size browser checks were completed.
+The browser script runs against the same Node.js server with an isolated SQLite database. It creates desktop and phone-sized Chromium sessions, adds an expense, opens a shared invite in a fresh browser context, adds an itinerary item from mobile, and verifies the desktop receives the update. It also checks for horizontal overflow and JavaScript errors. Screenshots are saved under `artifacts/`.
+
+**Verified results:** all 12 automated tests, syntax checks and the Playwright browser test passed in [GitHub Actions](https://github.com/bhavyashah81/TripSplit/actions/runs/51182064676). Mobile testing used a simulated 390 × 844 viewport, not a physical phone. These checks cover the main workflows; they do not guarantee the absence of bugs.
 
 ## Deployment and limitations
 
