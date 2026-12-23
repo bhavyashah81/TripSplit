@@ -1,6 +1,47 @@
 # TripSplit
 
-TripSplit is a web app that makes it easier to plan group trips and split expenses with friends, so instead of keeping track of everything in a spreadsheet or group chat, everyone can manage the itinerary, stay within budget and see who owes whom in one place.
+TripSplit is a web app for friends and families traveling together, allowing them to plan their itinerary, keep track of their trip budget and automatically split shared expenses based on who paid and who was included.
+
+I wanted to build TripSplit because planning a trip with a group can quickly become confusing when different people are booking hotels, paying for meals and covering transportation. Rather than going through receipts, spreadsheets and group chats at the end of the trip to figure out who owes what, everyone can add expenses as they happen and see exactly how much they need to pay or get back. TripSplit also brings the itinerary and budget into the same app, so the group can stay organized before and during the trip.
+
+## Screenshots
+
+Desktop dashboard:
+
+![TripSplit desktop dashboard](docs/screenshots/desktop.png)
+
+Mobile dashboard:
+
+<img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard" width="320">
+
+## Features
+
+- Equal or custom expense splits
+- Automatic balances and suggested repayments
+- Budget tracking and spending breakdowns
+- Shared trips and itinerary planning
+- CSV export
+- Desktop and mobile layouts
+
+## Tech stack
+
+JavaScript, HTML, CSS, Node.js, SQLite and GitHub Actions.
+
+## Run locally
+
+You'll need Node.js 22.13 or newer.
+
+```bash
+git clone https://github.com/bhavyashah81/TripSplit.git
+cd TripSplit
+npm start
+```
+
+Once the server is running, open [http://localhost:3000](http://localhost:3000), where you'll find a sample Montréal trip to explore before creating your own.
+
+If you want to try sharing, click **Share trip**, create an invite and open it in a second browser tab, then add an expense in one tab and watch it appear in the other.
+
+If you'd like to use the app with friends on separate devices, you'll need to deploy it over HTTPS so everyone can reach the same server without exposing the local development server to the internet.
 
 ## How it works
 
@@ -28,45 +69,6 @@ Let's say Alex, Maya, Jordan and Sam are going to Montréal for a weekend with a
 5. **Settle up:** After the friends send their payments outside the app, Alex selects **Record paid** for each repayment, which updates their balances until everyone is settled up.
 
 Instead of keeping receipts and trying to remember who paid for everything at the end of the trip, the group can track expenses as they happen and use TripSplit to figure out exactly what everyone owes.
-
-## Screenshots
-
-Desktop dashboard:
-
-![TripSplit desktop dashboard](docs/screenshots/desktop.png)
-
-Mobile dashboard:
-
-<img src="docs/screenshots/mobile.png" alt="TripSplit mobile dashboard" width="320">
-
-## Run locally
-
-You'll need Node.js 22.13 or newer.
-
-```bash
-git clone https://github.com/bhavyashah81/TripSplit.git
-cd TripSplit
-npm start
-```
-
-Once the server is running, open [http://localhost:3000](http://localhost:3000), where you'll find a sample Montréal trip to explore before creating your own.
-
-If you want to try sharing, click **Share trip**, create an invite and open it in a second browser tab, then add an expense in one tab and watch it appear in the other.
-
-If you'd like to use the app with friends on separate devices, you'll need to deploy it over HTTPS so everyone can reach the same server without exposing the local development server to the internet.
-
-## Features
-
-- Equal or custom expense splits
-- Automatic balances and suggested repayments
-- Budget tracking and spending breakdowns
-- Shared trips and itinerary planning
-- CSV export
-- Desktop and mobile layouts
-
-## Tech stack
-
-JavaScript, HTML, CSS, Node.js, SQLite and GitHub Actions.
 
 ## Behind the scenes
 
