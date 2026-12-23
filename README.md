@@ -90,7 +90,7 @@ npm test
 npm run check
 ```
 
-All 13 automated tests passed, including checks for new trip creation, expense calculations, saving data, sharing trips and handling simultaneous edits. The desktop and mobile browser tests also passed, covering the welcome screen, creating a trip from scratch, reopening it, sharing it, syncing changes and choosing the optional sample trip. The screenshots above were captured during that successful [GitHub Actions run](https://github.com/bhavyashah81/TripSplit/actions/runs/51447716256).
+All 13 automated tests passed, including checks for new trip creation, expense calculations, saving data, sharing trips and handling simultaneous edits. The desktop and mobile browser tests also passed, covering the welcome screen, creating a trip from scratch, reopening it, sharing it, syncing changes and choosing the optional sample trip. The screenshots above were captured during that successful [GitHub Actions run](https://github.com/bhavyashah81/TripSplit/actions/runs/51449372936).
 
 To run the browser tests yourself:
 
