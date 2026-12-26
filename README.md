@@ -6,7 +6,7 @@ Plan a group trip, split expenses and work out who pays whom. The itinerary, bud
 
 ![TripSplit trip dashboard with group expenses and balances](docs/screenshots/desktop.png)
 
-## Try it
+## How to Run
 
 Run the app with Node.js 22.13 or newer. No additional packages are needed for the app.
 
@@ -18,7 +18,7 @@ npm start
 
 Open [localhost:3000](http://localhost:3000). **Create a trip** starts with your group. **Try a demo** opens a sample trip. [See the welcome screen](docs/screenshots/welcome.png) or [the trip form](docs/screenshots/create-trip.png).
 
-### A weekend in Montréal
+## Example Use Case: A Weekend in Montréal
 
 Four friends agree to split a $480 hotel, a $160 dinner and an $80 ride equally. Each person owes $180 of the $720 total.
 
@@ -31,7 +31,7 @@ Four friends agree to split a $480 hotel, a $160 dinner and an $80 ride equally.
 
 For a dinner that Sam skips, leave Sam out of that expense or enter exact shares. Each payment changes the group balances. After sending money separately, select **Record paid**. Export a CSV to keep a copy of the expenses.
 
-## How sharing works
+## How Trip Sharing Works
 
 Trips start in browser storage. **Share trip** creates a copy in SQLite. Open the invite in a second tab and add an expense to see both views update. Anyone with the invite can view and edit that trip. Keep links within the group and use HTTPS when hosting for other people.
 
@@ -54,7 +54,7 @@ flowchart TD
 
 </details>
 
-## Tests
+## Testing
 
 ```sh
 npm test
