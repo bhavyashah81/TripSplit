@@ -2,8 +2,6 @@
 
 Plan a group trip, split expenses and work out who pays whom. The itinerary, budget and balances stay together, even when only some travelers split a bill.
 
-[**Try TripSplit**](https://bhavyashah81.github.io/TripSplit/) · The public demo saves trips on this device. To use group invites, run the Node.js version below.
-
 ![TripSplit trip dashboard with group expenses and balances](docs/screenshots/desktop.png)
 
 ## How to Run
